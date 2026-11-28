@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %} Wish List {% endblock title %}
+
+
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/wishlist.css' %}">
+ <div class="wishlist-container">
+
+    <h1>My Wishlist ❤️</h1>
+
+    {% if items %}
+        {% for item in items %}
+
+        <div class="wishlist-card">
+
+            <img src="{{ item.product.product_image.url }}" alt="">
+
+            <div class="wishlist-details">
+                <h2>{{ item.product.product_name }}</h2>
+
+                <p>{{ item.product.product_description }}</p>
+
+                <p class="old-price">
+                    ₹{{ item.product.product_originalprice }}
+                </p>
+
+                <p class="new-price">
+                    ₹{{ item.product.product_price }}
+                </p>
+            </div>
+
+            <div class="wishlist-buttons">
+                <a href="{% url 'product_detail' item.product.id %}" class="view-btn">
+                    View
+                </a>
+
+                <a href="{% url 'remove_wishlist' item.id %}" class="remove-btn">
+                    Remove
+                </a>
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h2>Your Wishlist is Empty ❤️</h2>
+            <a href="{% url 'products' %}" class="shop-btn">
+                Continue Shopping
+            </a>
+        </div>
+
+    {% endif %}
+
+ </div>
+
+
+{% endblock content %}

@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Checkout-Details{% endblock title %}
+{% block content %}
+    <link rel="stylesheet" href="{% static 'css/checkout_details.css' %}">
+    
+    <div class="main-div">
+        <h1>Delivery Details</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Full Name</label>
+            <input type="text" name="name" required>
+
+            <label>Phone Number</label>
+            <input type="text" name="phone" required>
+
+            <label>Address</label>
+            <textarea name="address" required></textarea>
+
+            <label>City</label>
+            <input type="text" name="city" required>
+
+            <label>Pincode</label>
+            <input type="text" name="pincode" required>
+
+            <h3>Payment Method</h3>
+            <div class="payment-div">
+
+                <input type="radio" name="payment" value="COD">
+                Cash On Delivery
+
+                <br>
+
+                <input type="radio" name="payment" value="GPAY">
+                Google Pay
+
+                <br>
+
+                <input type="radio" name="payment" value="UPI">
+                UPI
+            </div>
+
+
+            <br><br>
+
+            <button type="submit" class="confirm-btn">
+                 Confirm Order
+            </button>
+
+        </form>
+    </div>
+
+{% endblock content %}

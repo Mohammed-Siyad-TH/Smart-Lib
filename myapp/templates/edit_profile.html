@@ -1,0 +1,60 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}EDIT Profile{% endblock title %}
+
+
+{% block content %}
+
+    <link rel="stylesheet" href="{% static 'css/edit_profile.css' %}">
+
+
+    <div class="edit-profile-container">
+
+    <div class="edit-profile-card">
+
+        <h1>Edit Profile</h1>
+        <p class="subtitle">Update your personal information</p>
+
+        <form action="" method="post" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Bio</label>
+                <textarea name="bio" rows="4">{{ data.bio }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Location</label>
+                <input type="text" name="location" value="{{ data.location }}">
+            </div>
+
+            <div class="form-group">
+                <label>Birth Date</label>
+                <input type="date" name="date" value="{{ data.birth_date|date:'Y-m-d' }}">
+            </div>
+
+            <div class="form-group">
+                <label>Profile Image</label>
+
+                {% if data.profile_image %}
+                    <img class="preview-image"
+                         src="{{ data.profile_image.url }}">
+                {% endif %}
+
+                <input type="file" name="image">
+            </div>
+
+            <button type="submit" class="save-btn">
+                Save Changes
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock content %}

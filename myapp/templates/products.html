@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block title %} Products {% endblock title %}
+
+{% block content %}
+
+
+<link rel="stylesheet" href="{% static 'css/products.css' %}">
+
+
+
+
+{% if messages %}
+{% for message in messages %}
+
+
+<div class="alert" style="   position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #28a745;
+    color: white;
+    padding: 15px 22px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+    z-index:9999;">
+
+
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check-circle-fill"
+    viewBox="0 0 16 16">
+    <path
+      d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z" />
+  </svg>
+  {{ message }}
+</div>
+{% endfor %}
+{% endif %}
+
+
+
+
+
+
+<div class="main-div">
+  {% for i in data %}
+  <div class="product-main-div">
+
+    <div class="product-id">
+      {{i.product_id}}
+    </div>
+    <div class="product-image-div">
+      <a href="{% url 'product_detail' i.id %}">
+        <img class="prd-img" src="{{ i.product_image.url }}" alt="{{ i.product_name }}">
+      </a>
+    </div>
+    <div class="product-name">
+      {{i.product_name}}
+    </div>
+
+    <div class="discount-badge">
+      SALE
+    </div>
+    <div class="product-description">
+      {{i.product_description}}
+    </div>
+    <div class="product_originalprice">
+      ₹{{i.product_originalprice}}/-
+    </div>
+    <div class="product-price">
+      ₹{{i.product_price}}/-
+    </div>
+    <button class="add-cart-btn" type="submit">
+      <a href="{% url 'cart' i.id %}">
+        <p class="text-add-to-cart">Add to Cart</p>
+      </a>
+    </button>
+    <a href="{% url 'add_to_wishlist' i.id %}" class="wishlist-btn">
+      ❤️ Add to Wishlist
+    </a>
+  </div>
+
+  {% endfor %}
+
+</div>
+
+
+<script>
+  setTimeout(function () {
+    let alerts = document.querySelectorAll('.alert');
+
+    alerts.forEach(function (alert) {
+      alert.style.display = 'none';
+    });
+
+  }, 2000);
+</script>
+
+
+<script>
+  function clearSearch() {
+    document.getElementById("searchInput").value = "";
+  }
+</script>
+
+
+{% endblock content %}

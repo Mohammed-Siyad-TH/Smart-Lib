@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+    {% block title %} LOGIN {% endblock title %}
+
+    {% block content %}
+
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+    
+   
+
+
+
+    {% if messages %}
+    {% for message in messages %}
+    <p style=" background:#fff3cd;
+    color:#856404;
+    padding:10px;
+    border-radius:8px;
+    margin-bottom:20px;
+    text-align:center;">
+        {{message}}
+    </p>
+    {% endfor %}
+    {% endif %}
+
+  
+    <div class="main-div">
+
+        <div class="login-div">
+
+            <h1>Login to Your Account</h1>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="input">
+                    <label>Username</label>
+                    {{ form.username }}
+                </div>
+
+                <div class="input">
+                    <label>Password</label>
+                    {{ form.password }}
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Login
+                </button>
+
+                <div class="login-links">
+                    <a href="{% url 'signup' %}" class="signup-btn">
+                        Create Account
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+    {% endblock content %}
+

@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block title %} Order History {% endblock title %}
+
+{% block content %}
+
+
+
+<link rel="stylesheet" href="{% static 'css/my_orders.css' %}">
+
+
+<!-- <h1>My Orders</h1>
+
+    {% for order in orders %}
+
+        <div>
+
+            <h3>Order #{{order.id}}</h3>
+
+            <p>Total: ₹{{order.total_price}}</p>
+
+            <p>Date: {{order.created_at}}</p>
+
+         </div>
+
+    {% endfor %} -->
+
+<div class="orders-div">
+
+    <h1 class="orders-title">My Orders</h1>
+
+    {% for order in orders %}
+
+    <div class="order-card">
+
+        <div class="order-header">
+
+            <h2>Order #{{ order.id }}</h2>
+
+            <span class="status">Delivered</span>
+
+        </div>
+
+        <hr>
+
+        <p><strong>Total :</strong> ₹{{ order.total_price }}</p>
+
+        <p><strong>Date :</strong> {{ order.created_at }}</p>
+
+        <div class="order-buttons">
+
+            <!-- <a href="#" class="view-btn">
+                View Details
+            </a>
+
+            <a href="#" class="invoice-btn">
+                Invoice
+            </a> -->
+
+            <a href="{% url 'delete_order' order.id %}" class="delete-btn">
+
+                Delete
+
+            </a>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="empty-orders">
+
+        <h2>No Orders Yet</h2>
+
+        <p>You haven't purchased anything.</p>
+
+        <a href="{% url 'products' %}" class="shop-btn">
+            Shop Now
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+
+{% endblock content %}

@@ -1,0 +1,131 @@
+.orders-div{
+
+    max-width:1000px;
+    margin:50px auto;
+    padding:20px;
+
+}
+.navnar{
+    position: fixed;
+    width: 100%;
+}
+
+.orders-title{
+
+    text-align:center;
+    font-size:38px;
+    margin-bottom:40px;
+    color:#222;
+
+}
+
+.order-card{
+
+    background:white;
+    border-radius:15px;
+    padding:25px;
+    margin-bottom:25px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.1);
+
+    transition:.3s;
+
+}
+
+.order-card:hover{
+
+    transform:translateY(-5px);
+
+}
+
+.order-header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+}
+
+.status{
+
+    background:#22c55e;
+    color:white;
+    padding:6px 15px;
+    border-radius:20px;
+    font-size:14px;
+
+}
+
+.order-card p{
+
+    margin:10px 0;
+    color:#555;
+
+}
+
+.order-buttons{
+
+    margin-top:20px;
+    display:flex;
+    gap:15px;
+
+}
+
+.order-buttons a{
+
+    text-decoration:none;
+    padding:10px 22px;
+    border-radius:8px;
+    color:white;
+    transition:.3s;
+
+}
+
+.view-btn{
+
+    background:#0d6efd;
+
+}
+
+.invoice-btn{
+
+    background:#ff9800;
+
+}
+
+.delete-btn{
+
+    background:#dc3545;
+
+}
+
+.order-buttons a:hover{
+
+    opacity:.85;
+
+}
+
+.empty-orders{
+
+    text-align:center;
+    padding:80px;
+    background:white;
+    border-radius:15px;
+
+}
+
+.shop-btn{
+
+    display:inline-block;
+    margin-top:20px;
+    background:#ff9800;
+    color:white;
+    text-decoration:none;
+    padding:12px 30px;
+    border-radius:8px;
+
+}
+.cart-count{
+    display: none;
+    background-color: white;
+}

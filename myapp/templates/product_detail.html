@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+    {% block title %}  {{ product.product_name }} {% endblock title %}
+
+{% block content %}
+
+
+  
+ <link rel="stylesheet" href="{% static 'css/product_detail.css' %}">
+ 
+<div class="product-container">
+
+    <div class="product-image">
+
+        <img src="{{ product.product_image.url }}">
+
+    </div>
+
+    <div class="product-details">
+
+        <div class="product-name">
+            {{ product.product_name }}
+        </div>
+
+        <div class="product-description">
+            {{ product.product_description }}
+        </div>
+
+        <div class="original-price">
+            ₹{{ product.product_originalprice }}/-
+        </div>
+
+        <div class="sale-price">
+            ₹{{ product.product_price }}/-
+        </div>
+
+        <div class="button-group">
+
+            <a href="{% url 'cart' product.id %}">
+                <button class="add-cart-btn">
+                    Add To Cart
+                </button>
+            </a>
+
+            <a href="{% url 'checkout' %}">
+                <button class="buy-btn">
+                    Buy Now
+                </button>
+            </a>
+
+        </div>
+
+        <div class="product-specs">
+
+            <h3>Product Details</h3>
+
+            <ul>
+                <div>{{ product.product_details| linebreaks}}</div><br>
+                <li>Original Product</li>
+                <li>Manufacturer Warranty</li>
+                <li>Fast Delivery Available</li>
+                <li>Secure Packaging</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock content %}

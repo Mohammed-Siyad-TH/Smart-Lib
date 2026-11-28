@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Checkout{% endblock title %}
+
+
+{% block content %}
+
+
+
+<link rel="stylesheet" href="{% static 'css/checkout.css' %}">
+  <div class="new-summary-section">
+
+        <h2>Order Summary</h2>
+
+        <h3>Total Items: {{item_count}}</h3>
+
+        <h3>Total: ₹{{total}}</h3>
+
+        <a href="{% url 'checkout_details' %}"> <button class="order-btn">
+                Place Order
+            </button></a>
+
+    </div>
+<div class="checkout-container">
+    
+
+    <div class="products-section">
+
+        {% for item in items %}
+
+        <div class="cart-item">
+
+            <div class="img-div"><img src="{{item.product.product_image.url}}" width="150"></div>
+            <div class="sec-div">
+                <h3>{{item.product.product_name}}</h3>
+
+                <p>{{item.product.product_description}}</p>
+
+                <p style="text-decoration: line-through; color: red;">Original Price:
+                    ₹{{item.product.product_originalprice}}/-</p>
+
+                <p style="color: green;">Discount Price: ₹{{item.product.product_price}}/-</p>
+
+                <div class="quantity-div">
+
+
+
+                    <a href="{% url 'decrease_quantity' item.id %}" class="qty-btn">-</a>
+
+                    <div class="qty-number">{{item.quantity}}</div>
+
+                    <a href="{% url 'increase_quantity' item.id %}" class="qty-btn">+</a>
+
+                    <br><br>
+
+                   <div class="dlt"> <a href="{% url 'delete_cart_item' item.id %}" class="dlt-btn">
+                        Delete
+                    </a></div>
+
+
+
+                    <div class="buy"><a href="{% url 'checkout_details'  %}">
+                        <button class="buy-btn">
+                            Buy Now
+                        </button>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="summary-section">
+
+        <h2>Order Summary</h2>
+
+        <h3>Total Items: {{item_count}}</h3>
+
+        <h3>Total: ₹{{total}}</h3>
+
+        <a href="{% url 'checkout_details' %}"> <button class="order-btn">
+                Place Order
+            </button></a>
+
+    </div>
+
+</div>
+
+
+{% endblock content %}

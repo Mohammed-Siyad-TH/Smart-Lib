@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/purchase_done.css' %}">
+</head>
+<body>
+
+
+    <!-- <div><h1>Your Purchase Was a success <br><a href="{% url 'products' %}">View More</a></h1></div> -->
+     
+    <div class="success-container">
+
+    <div class="success-card">
+
+        <div class="check-circle">
+            ✓
+        </div>
+
+        <h1>Purchase Successful!</h1>
+
+        <p>
+            Thank you for shopping with <strong>Smart-LIB</strong>.
+            Your order has been placed successfully and is being processed.
+        </p>
+
+        <div class="success-buttons">
+
+            <a href="{% url 'products' %}" class="shop-btn">
+                Continue Shopping
+            </a>
+
+            <a href="{% url 'my_orders' %}" class="orders-btn">
+                View My Orders
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block title %} Signup {% endblock title %}
+
+{% block content %}
+ <link rel="stylesheet" href="{%  static 'css/signup.css' %} ">
+ 
+
+
+
+    <div class="signup-div">
+
+    <h1 class="signup-title">Create Your Account</h1>
+    <p class="signup-subtitle">
+        Join Smart-LIB and explore the latest smartphones.
+    </p>
+
+    <form method="post" class="signup-form">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="signup-btn">
+            Create Account
+        </button>
+
+        <p class="login-link">
+            Already have an account?
+            <a href="{% url 'login' %}">
+                Login
+            </a>
+        </p>
+
+    </form>
+
+</div>
+
+{% endblock content %}

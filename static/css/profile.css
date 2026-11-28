@@ -1,0 +1,122 @@
+.navnar{
+    position: fixed;
+    width: 100%;
+}
+.profile-div{
+    min-height:100px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:50px 20px;
+    background:#f5f7fb;
+}
+
+.profile-card{
+
+    width:420px;
+    background:white;
+    border-radius:18px;
+    padding:35px;
+    text-align:center;
+    box-shadow:0 12px 30px rgba(0,0,0,.12);
+}
+
+.profile-card h1{
+    margin-bottom:25px;
+    font-size:34px;
+    color:#222;
+}
+
+.profile-image{
+
+    width:170px;
+    height:170px;
+    object-fit:cover;
+    border-radius:50%;
+    border:5px solid #ff9800;
+    box-shadow:0 8px 25px rgba(255,152,0,.35);
+    margin-bottom:25px;
+}
+
+.profile-info{
+    text-align:left;
+    margin-top:10px;
+}
+
+.profile-info p{
+
+    display:flex;
+    justify-content:space-between;
+    padding:8px 0;
+    border-bottom:1px solid #ececec;
+    font-size:17px;
+}
+
+.profile-info span{
+    font-weight:bold;
+    color:#444;
+}
+
+.profile-buttons{
+    margin-top:30px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    justify-content:center;
+}
+
+.btn{
+
+    text-decoration:none;
+    padding:12px 24px;
+    border-radius:8px;
+    color:white;
+    font-weight:bold;
+    transition:.3s;
+    min-width:130px;
+    text-align:center;
+}
+
+.edit-btn{
+    background:#ff9800;
+}
+
+.edit-btn:hover{
+    background:#e68900;
+}
+
+.logout-btn{
+    background:#dc3545;
+}
+
+.logout-btn:hover{
+    background:#b52b38;
+}
+
+.home-btn{
+    background:#343a40;
+}
+
+.home-btn:hover{
+    background:#1d2124;
+}
+
+.login-btn{
+    background:#0d6efd;
+}
+
+.signup-btn{
+    background:#198754;
+}
+
+.login-btn:hover{
+    background:#0b5ed7;
+}
+
+.signup-btn:hover{
+    background:#157347;
+}
+.cart-count{
+    display: none;
+    background-color: white;
+}

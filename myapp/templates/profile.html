@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block title %} Profile {% endblock title %}
+
+{% block content %}
+
+
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+
+<div class="profile-div">
+
+    <div class="profile-card">
+
+        <h1>User Profile</h1>
+
+        {% if data.profile_image %}
+        <img class="profile-image" src="{{ data.profile_image.url }}">
+        {% else %}
+        <img class="profile-image" src="{% static 'images/default-profile.png' %}">
+        {% endif %}
+
+        <div class="profile-info">
+            <p><span>Username</span> {{ request.user.username }}</p>
+            <p><span>Full Name</span> {{ data.bio }}</p>
+            <p><span>Birth Date</span> {{ data.birth_date }}</p>
+            <p><span>Location</span> {{ data.location }}</p>
+        </div>
+
+        <div class="profile-buttons">
+
+            {% if user.is_authenticated %}
+
+            <a href="{% url 'edit_profile' %}" class="btn edit-btn">
+                Edit Profile
+            </a>
+
+            <a href="{% url 'logout' %}" class="btn logout-btn">
+                Logout
+            </a>
+
+            {% else %}
+
+            <a href="{% url 'login' %}" class="btn login-btn">
+                Login
+            </a>
+
+            <a href="{% url 'signup' %}" class="btn signup-btn">
+                Signup
+            </a>
+
+            {% endif %}
+
+            <a href="{% url 'my_orders' %}" class="btn home-btn">
+                Order History
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock content %}
